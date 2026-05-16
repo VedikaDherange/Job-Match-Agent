@@ -1,3 +1,9 @@
+import os
+import sys
+
+# Add the parent directory to sys.path so we can import from models, services, and utils
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from contextlib import asynccontextmanager
@@ -18,7 +24,12 @@ logger = get_logger(__name__)
 async def lifespan(app: FastAPI):
     # Startup: Load jobs and precompute embeddings
     logger.info("Application starting up. Loading dataset and computing embeddings...")
-    jobs = load_jobs_from_file("data/jobs.json")
+    
+    # Ensure path is absolute for Vercel
+    root_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    jobs_path = os.path.join(root_dir, "data", "jobs.json")
+    
+    jobs = load_jobs_from_file(jobs_path)
     if jobs:
         await ranking_service.precompute_embeddings(jobs)
     else:
