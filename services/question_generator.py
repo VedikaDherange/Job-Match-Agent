@@ -44,8 +44,7 @@ Return ONLY the question string, nothing else.
     try:
         response = await client.chat.completions.create(
             model="gemini-2.5-flash",
-            messages=[{"role": "user", "content": prompt}],
-            max_tokens=100
+            messages=[{"role": "user", "content": prompt}]
         )
         return response.choices[0].message.content.strip()
     except Exception as e:

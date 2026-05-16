@@ -4,7 +4,7 @@
 
 When designing the Smart Job Match Agent, the primary directive was to balance intelligent, agentic behavior with strict production constraints—specifically, Vercel’s serverless environment, which imposes a 250MB limit and a strict timeout threshold. 
 
-I chose **FastAPI** as the core framework because of its native support for asynchronous programming, Pydantic validation, and automatic OpenAPI documentation. Given that the agent relies heavily on external I/O (calling OpenAI APIs), the async architecture allows the system to remain highly concurrent, avoiding blocking threads while waiting for LLM responses.
+I chose **FastAPI** as the core framework because of its native support for asynchronous programming, Pydantic validation, and automatic OpenAPI documentation. Given that the agent relies heavily on external I/O (calling Google Gemini APIs), the async architecture allows the system to remain highly concurrent, avoiding blocking threads while waiting for LLM responses.
 
 The architecture was intentionally kept modular, separating concerns into `services` (business and LLM logic), `utils` (math and data loading), and `api` (routing). This Clean Architecture approach ensures that if we later decide to swap Gemini for an open-source model or a different embedding provider, we only need to modify the respective service class rather than the core API handlers.
 
@@ -14,7 +14,11 @@ A major architectural decision was whether to use local embeddings (e.g., `sente
 
 While `sentence-transformers` is excellent for zero-cost local execution, packaging it requires installing PyTorch. The PyTorch binaries alone far exceed Vercel's 250MB uncompressed limit for Serverless Functions. Furthermore, loading a local model into memory on every cold start in a serverless environment leads to unacceptable latency (often >10 seconds, triggering timeouts).
 
-Consequently, I opted for **Google Gemini's `gemini-embedding-001`**. It provides superior semantic representation, supports high-dimensional similarity matching, and offloads the compute footprint entirely. Because it's on the generous Gemini Free Tier, it's highly economical and ensures the application remains perfectly lightweight for Vercel deployment. We interact with it using the standard `openai` python package via Google's OpenAI-compatible API endpoint.
+Consequently, I opted for **Google Gemini's `gemini-embedding-001`**. It provides superior semantic representation, supports high-dimensional similarity matching, and offloads the compute footprint entirely. Because it's on the generous Gemini Free Tier, it's highly economical and ensures the application remains perfectly lightweight for Vercel deployment. To bypass model availability limitations on the OpenAI-compatible layer, we interact with the Gemini REST API directly using `httpx`.
+
+## Frontend Architecture
+
+To provide a seamless demonstration of the agentic workflow, I built a highly responsive frontend using **React and Tailwind CSS v4**. It features a modern, glassmorphism aesthetic with micro-animations. It operates as a Single Page Application (SPA) that communicates directly with the FastAPI endpoints (`/recommend` and `/refine`). For Vercel deployment, it leverages a monorepo structure where the static frontend is served at the root and Python serverless functions handle the backend APIs.
 
 ## Agentic Architecture
 

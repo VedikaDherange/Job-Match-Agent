@@ -12,6 +12,7 @@ The core agentic workflow involves:
 3. **Match Reasoning Tool**: Analyzes the top matched jobs against the candidate profile to generate personalized, non-generic explanations.
 4. **Clarifying Question Generator**: Dynamically crafts one smart question based on missing gaps in the candidate's profile relative to the matched jobs.
 5. **Refinement Loop**: Reranks and generates new reasoning based on the candidate's answer to the clarifying question.
+6. **React + Tailwind Frontend**: A beautifully designed, interactive frontend that consumes the FastAPI endpoints to render parsed skills, job matches, and the dynamic refinement loop in real-time.
 
 ## Setup Instructions
 
@@ -31,6 +32,11 @@ cp .env.example .env
 
 # 5. Run the server
 uvicorn api.index:app --reload
+
+# 6. Run the frontend (in a new terminal)
+cd frontend
+npm install
+npm run dev
 ```
 
 ## API Usage

@@ -77,7 +77,8 @@ async def generate_match_reasoning(candidate: CandidateInfo, matched_jobs: List[
                 {"role": "user", "content": f"Candidate Profile:\n{json.dumps(candidate_dict)}\n\nMatched Jobs:\n{json.dumps(jobs_context)}"}
             ],
             tools=tools,
-            tool_choice={"type": "function", "function": {"name": "generate_match_reasoning"}}
+            tool_choice={"type": "function", "function": {"name": "generate_match_reasoning"}},
+            max_tokens=500
         )
 
         tool_calls = response.choices[0].message.tool_calls
@@ -89,10 +90,11 @@ async def generate_match_reasoning(candidate: CandidateInfo, matched_jobs: List[
             # Create a lookup dictionary
             exp_dict = {item["job_id"]: item["explanation"] for item in explanations_list}
             
-            # Update the original matched jobs
+            # Update the original matched jobs with a robust lookup (checking both int and str keys)
             for job in matched_jobs:
-                if job.id in exp_dict:
-                    job.explanation = exp_dict[job.id]
+                job_explanation = exp_dict.get(job.id) or exp_dict.get(str(job.id))
+                if job_explanation:
+                    job.explanation = job_explanation
         
         return matched_jobs
 
