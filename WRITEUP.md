@@ -14,7 +14,7 @@ A major architectural decision was whether to use local embeddings (e.g., `sente
 
 While `sentence-transformers` is excellent for zero-cost local execution, packaging it requires installing PyTorch. The PyTorch binaries alone far exceed Vercel's 250MB uncompressed limit for Serverless Functions. Furthermore, loading a local model into memory on every cold start in a serverless environment leads to unacceptable latency (often >10 seconds, triggering timeouts).
 
-Consequently, I opted for **Google Gemini's `text-embedding-004`**. It provides superior semantic representation, supports high-dimensional similarity matching, and offloads the compute footprint entirely. Because it's on the generous Gemini Free Tier, it's highly economical and ensures the application remains perfectly lightweight for Vercel deployment. We interact with it using the standard `openai` python package via Google's OpenAI-compatible API endpoint.
+Consequently, I opted for **Google Gemini's `gemini-embedding-001`**. It provides superior semantic representation, supports high-dimensional similarity matching, and offloads the compute footprint entirely. Because it's on the generous Gemini Free Tier, it's highly economical and ensures the application remains perfectly lightweight for Vercel deployment. We interact with it using the standard `openai` python package via Google's OpenAI-compatible API endpoint.
 
 ## Agentic Architecture
 

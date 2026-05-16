@@ -4,7 +4,7 @@ An intelligent backend API that matches resumes to jobs using semantic embedding
 
 ## Architecture Overview
 
-The system is built with **FastAPI** for high performance and async capabilities. It uses **Google Gemini 1.5 Flash** and **text-embedding-004** via the OpenAI-compatible endpoint, ensuring high-quality vector matching and agentic reasoning on a generous free tier without the heavy memory footprint of local models (making it Vercel free-tier friendly).
+The system is built with **FastAPI** for high performance and async capabilities. It uses **Google Gemini 2.5 Flash** and **gemini-embedding-001** via the OpenAI-compatible endpoint, ensuring high-quality vector matching and agentic reasoning on a generous free tier without the heavy memory footprint of local models (making it Vercel free-tier friendly).
 
 The core agentic workflow involves:
 1. **Resume Parser Tool**: Uses native tool calling to extract structured data (skills, experience) from unstructured text.
